@@ -106,7 +106,7 @@ export function OverviewAnalyticsRow({
             return (
               <button
                 key={role}
-                onClick={() => onFilterRole(selected ? '' : role)}
+                onClick={() => onFilterRole(role)}
                 className="w-full text-left group/bar cursor-pointer"
               >
                 <div className="flex items-center justify-between text-[11px] mb-0.5">
@@ -173,7 +173,7 @@ export function OverviewAnalyticsRow({
             return (
               <button
                 key={state}
-                onClick={() => onFilterState(selected ? '' : state)}
+                onClick={() => onFilterState(state)}
                 className="w-full text-left group/bar cursor-pointer"
               >
                 <div className="flex items-center justify-between text-[11px] mb-0.5">
@@ -240,7 +240,7 @@ export function OverviewAnalyticsRow({
             return (
               <button
                 key={zone}
-                onClick={() => onFilterZone(selected ? '' : zone)}
+                onClick={() => onFilterZone(zone)}
                 className="w-full text-left group/bar cursor-pointer"
               >
                 <div className="flex items-center justify-between text-[11px] mb-0.5">

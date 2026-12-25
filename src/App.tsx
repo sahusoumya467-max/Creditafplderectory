@@ -407,6 +407,21 @@ export default function App() {
     setFilters(INITIAL_FILTERS);
   };
 
+  const openFilteredDirectory = useCallback(
+    (patch: Partial<FilterState>, mode?: 'table' | 'cards') => {
+      setFilters({ ...INITIAL_FILTERS, ...patch });
+      const targetMode = mode || viewMode;
+      setViewMode(targetMode);
+      setDirectoryDialogMode(targetMode);
+    },
+    [viewMode]
+  );
+
+  const handleCloseDirectoryDialog = useCallback(() => {
+    setDirectoryDialogMode(null);
+    setFilters(INITIAL_FILTERS);
+  }, []);
+
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
       setSortAsc((prev) => !prev);
@@ -418,8 +433,7 @@ export default function App() {
 
   const handleTabSelect = (tab: WorkspaceTab) => {
     if (tab === 'cards' || tab === 'table') {
-      setViewMode(tab);
-      setDirectoryDialogMode(tab);
+      openFilteredDirectory({}, tab);
       return;
     }
     if (tab === 'hierarchy') {
@@ -507,7 +521,7 @@ export default function App() {
           lastSyncedText={lastSyncedText}
           searchQuery={filters.query}
           onSearchChange={(query) => {
-            handleFilterChange({ query });
+            setFilters({ ...INITIAL_FILTERS, query });
             if (query.trim() && !directoryDialogMode) {
               setDirectoryDialogMode(viewMode);
             }
@@ -525,8 +539,7 @@ export default function App() {
               employees={employees}
               activeState={filters.state}
               onSelectState={(state) => {
-                handleFilterChange({ state });
-                if (state) setDirectoryDialogMode(viewMode);
+                openFilteredDirectory({ state });
               }}
             />
           )}
@@ -540,10 +553,7 @@ export default function App() {
             stateCount={filterOptions.states.length}
             zoneCount={filterOptions.zones.length}
             loading={initialLoading}
-            onOpenDirectory={(mode) => {
-              setViewMode(mode);
-              setDirectoryDialogMode(mode);
-            }}
+            onOpenDirectory={(mode) => openFilteredDirectory({}, mode)}
             onOpenStateSummary={() => setStateSummaryOpen(true)}
             onOpenZones={() => setZonesDialogOpen(true)}
           />
@@ -578,32 +588,17 @@ export default function App() {
                     activeRole={filters.role}
                     activeState={filters.state}
                     activeZone={filters.zone}
-                    onFilterRole={(role) => {
-                      handleFilterChange({ role });
-                      setDirectoryDialogMode(viewMode);
-                    }}
-                    onFilterState={(state) => {
-                      handleFilterChange({ state });
-                      setDirectoryDialogMode(viewMode);
-                    }}
-                    onFilterZone={(zone) => {
-                      handleFilterChange({ zone });
-                      setDirectoryDialogMode(viewMode);
-                    }}
+                    onFilterRole={(role) => openFilteredDirectory({ role })}
+                    onFilterState={(state) => openFilteredDirectory({ state })}
+                    onFilterZone={(zone) => openFilteredDirectory({ zone })}
                     onOpenGraph={(mode) => setDataGraphMode(mode)}
                   />
                   <Charts3DSection
                     employees={employees}
                     activeRole={filters.role}
                     activeState={filters.state}
-                    onFilterRole={(role) => {
-                      handleFilterChange({ role });
-                      setDirectoryDialogMode(viewMode);
-                    }}
-                    onFilterState={(state) => {
-                      handleFilterChange({ state });
-                      setDirectoryDialogMode(viewMode);
-                    }}
+                    onFilterRole={(role) => openFilteredDirectory({ role })}
+                    onFilterState={(state) => openFilteredDirectory({ state })}
                   />
                   <StateSummaryTable
                     employees={employees}
@@ -628,7 +623,7 @@ export default function App() {
           setViewMode(mode);
           setDirectoryDialogMode(mode);
         }}
-        onClose={() => setDirectoryDialogMode(null)}
+        onClose={handleCloseDirectoryDialog}
         employees={filteredEmployees}
         totalCount={employees.length}
         loading={initialLoading}
@@ -670,16 +665,8 @@ export default function App() {
         isOpen={zonesDialogOpen}
         employees={employees}
         onClose={() => setZonesDialogOpen(false)}
-        onFilterByManager={(manager) => {
-          handleFilterChange({ manager });
-          setViewMode('table');
-          setDirectoryDialogMode('table');
-        }}
-        onFilterByZone={(zone) => {
-          handleFilterChange({ zone });
-          setViewMode('table');
-          setDirectoryDialogMode('table');
-        }}
+        onFilterByManager={(manager) => openFilteredDirectory({ manager }, 'table')}
+        onFilterByZone={(zone) => openFilteredDirectory({ zone }, 'table')}
         onSelectEmployee={setSelectedEmployee}
         isDetailModalOpen={Boolean(selectedEmployee)}
       />
@@ -690,14 +677,8 @@ export default function App() {
         employees={employees}
         onModeChange={(nextMode) => setDataGraphMode(nextMode)}
         onClose={() => setDataGraphMode(null)}
-        onSelectState={(state) => {
-          handleFilterChange({ state });
-          setDirectoryDialogMode(viewMode);
-        }}
-        onSelectZone={(zone) => {
-          handleFilterChange({ zone });
-          setDirectoryDialogMode(viewMode);
-        }}
+        onSelectState={(state) => openFilteredDirectory({ state })}
+        onSelectZone={(zone) => openFilteredDirectory({ zone })}
       />
 
       {/* Detail Modal */}

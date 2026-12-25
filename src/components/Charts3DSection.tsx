@@ -156,10 +156,10 @@ export function Charts3DSection({
                 <button
                   key={item.role}
                   type="button"
-                  onClick={() => onFilterRole(isSelected ? '' : item.role)}
+                  onClick={() => onFilterRole(item.role)}
                   onMouseEnter={() => setHoveredRole(item.role)}
                   onMouseLeave={() => setHoveredRole(null)}
-                  className="group flex flex-col items-center justify-end h-full focus:outline-none"
+                  className="group flex flex-col items-center justify-end h-full focus:outline-none cursor-pointer"
                 >
                   <span className="font-mono text-[10px] font-bold text-slate-700 dark:text-emerald-100 tabular-nums mb-1.5">
                     {item.count}
@@ -252,10 +252,10 @@ export function Charts3DSection({
               <button
                 key={st.state}
                 type="button"
-                onClick={() => onFilterState(isSelected ? '' : st.state)}
+                onClick={() => onFilterState(st.state)}
                 onMouseEnter={() => setHoveredState(st.state)}
                 onMouseLeave={() => setHoveredState(null)}
-                className={`w-full text-left group rounded-lg px-1.5 py-1 transition-colors ${
+                className={`w-full text-left group rounded-lg px-1.5 py-1 transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-teal-50/90 dark:bg-teal-950/50'
                     : 'hover:bg-white/70 dark:hover:bg-white/[0.04]'

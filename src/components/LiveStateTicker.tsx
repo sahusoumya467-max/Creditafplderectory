@@ -70,8 +70,8 @@ export function LiveStateTicker({
               <button
                 key={`${item.state}-${idx}`}
                 type="button"
-                onClick={() => onSelectState(isSelected ? '' : item.state)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                onClick={() => onSelectState(item.state)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-teal-600/80 border-amber-300/70 text-white'
                     : 'bg-white/[0.06] hover:bg-white/[0.12] border-emerald-700/45 text-emerald-50'
